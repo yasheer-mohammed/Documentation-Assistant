@@ -30,6 +30,7 @@ export const env = {
   ollamaModel: () => optional("OLLAMA_MODEL", "llama3.2:3b"),
   embeddingModel: () => optional("EMBEDDING_MODEL", "Xenova/all-MiniLM-L6-v2"),
   embeddingDimensions: () => optionalNumber("EMBEDDING_DIMENSIONS", 384),
+  embeddingCacheDir: () => optional("EMBEDDING_CACHE_DIR", "./.cache/transformers"),
   uploadDir: () => optional("UPLOAD_DIR", "./uploads"),
   maxFileSizeMb: () => optionalNumber("MAX_FILE_SIZE_MB", 20),
   ragChunkSize: () => optionalNumber("RAG_CHUNK_SIZE", 1000),

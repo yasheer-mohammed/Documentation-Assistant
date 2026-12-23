@@ -1,0 +1,6 @@
+Developer Documentation Assistant
+
+This text document describes local retrieval-augmented generation.
+The assistant answers questions using uploaded technical documentation.
+PostgreSQL stores metadata and pgvector stores embeddings.
+Ollama runs Llama 3.2 locally without external API keys.
