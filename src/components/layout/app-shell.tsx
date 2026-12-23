@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { BookOpen, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { navItems } from "@/components/layout/nav-items";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -74,9 +75,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <p className="text-sm font-medium">Developer Documentation Assistant</p>
               <p className="text-xs text-muted">Local RAG · PostgreSQL · Ollama</p>
             </div>
-            <span className="rounded-full border border-border px-3 py-1 text-xs text-muted">
-              Single-user MVP
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="hidden rounded-full border border-border px-3 py-1 text-xs text-muted sm:inline">
+                Single-user MVP
+              </span>
+              <ThemeToggle />
+            </div>
           </header>
           <main className="flex-1 px-4 py-6 lg:px-8">{children}</main>
         </div>
