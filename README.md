@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Developer Documentation Assistant
 
-## Getting Started
+Local, AI-powered documentation assistant built with Next.js, LangChain.js, LangGraph.js, PostgreSQL, pgvector, HuggingFace Transformers.js, and Ollama.
 
-First, run the development server:
+This project uses JavaScript/TypeScript only. Documents, embeddings, and model inference stay on the local machine.
+
+## Current status
+
+Phase 2 project setup is complete:
+
+- Next.js App Router + TypeScript + Tailwind CSS
+- Prisma 7 configured against PostgreSQL
+- Application shell and route placeholders
+
+The RAG pipeline, APIs, and full UI are implemented in later phases.
+
+## Prerequisites
+
+- Node.js 20.9+
+- PostgreSQL 16 with the `pgvector` extension
+- Ollama with `llama3.2:3b`
+
+## Setup
 
 ```bash
+cp .env.example .env
+npm install
+npx prisma generate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## pgvector on PostgreSQL 16
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ubuntu currently packages `postgresql-18-pgvector`, while this machine runs PostgreSQL 16. Build the extension for the active cluster:
 
-## Learn More
+```bash
+sudo apt update
+sudo apt install -y postgresql-server-dev-16 build-essential git
+git clone --branch v0.8.1 https://github.com/pgvector/pgvector.git /tmp/pgvector
+cd /tmp/pgvector
+make
+sudo make install
+psql -d developer_docs -c "CREATE EXTENSION IF NOT EXISTS vector;"
+psql -d developer_docs -c "SELECT extname, extversion FROM pg_extension WHERE extname = 'vector';"
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Ollama
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+ollama serve
+ollama pull llama3.2:3b
+curl http://localhost:11434/api/tags
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `.env.example`. Do not commit `.env`.

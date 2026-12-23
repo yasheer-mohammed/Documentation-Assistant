@@ -60,7 +60,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
         ) : null}
 
-        <div className="flex min-h-screen flex-1 flex-col">
+        <div className="flex min-h-screen min-w-0 flex-1 flex-col">
           <header className="flex h-16 items-center justify-between border-b border-border bg-card px-4 lg:px-8">
             <button
               type="button"
