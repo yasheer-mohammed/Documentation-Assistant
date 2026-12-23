@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "highlight.js/styles/github.css";
 
 :root {
   --background: #f4f7fb;
@@ -49,4 +50,31 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.prose-chat pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.prose-chat code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.85em;
+}
+
+.prose-chat p + p,
+.prose-chat ul,
+.prose-chat ol {
+  margin-top: 0.75rem;
+}
+
+.prose-chat ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.prose-chat ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
 }
